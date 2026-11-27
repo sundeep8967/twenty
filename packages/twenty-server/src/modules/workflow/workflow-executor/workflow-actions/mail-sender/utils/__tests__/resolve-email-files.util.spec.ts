@@ -33,6 +33,24 @@ describe('resolveEmailFiles', () => {
     ]);
   });
 
+  it('does not duplicate extension when label already includes it', () => {
+    const context = {
+      step: {
+        first: {
+          files: [
+            { fileId: 'file-1', label: 'test_contract.pdf', extension: '.pdf' },
+            { fileId: 'file-2', label: 'photo.jpeg', extension: '.jpeg' },
+          ],
+        },
+      },
+    };
+
+    expect(resolveEmailFiles(['{{step.first.files}}'], context)).toEqual([
+      { id: 'file-1', name: 'test_contract.pdf' },
+      { id: 'file-2', name: 'photo.jpeg' },
+    ]);
+  });
+
   it('mixes a static upload with a resolved record Files variable', () => {
     const context = {
       step: { files: [{ fileId: 'file-2', label: 'Deck', extension: '.pdf' }] },

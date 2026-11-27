@@ -32,9 +32,12 @@ export const resolveEmailFiles = (
       const name =
         'id' in attachment
           ? attachment.name
-          : [attachment.label, attachment.extension]
-              .filter(isNonEmptyString)
-              .join('');
+          : isNonEmptyString(attachment.extension) &&
+              attachment.label.endsWith(attachment.extension)
+            ? attachment.label
+            : [attachment.label, attachment.extension]
+                .filter(isNonEmptyString)
+                .join('');
 
       return { id, name: isNonEmptyString(name) ? name : id };
     })
